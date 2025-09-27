@@ -89,7 +89,6 @@ export const getBookById = async (req: Request, res: Response) => {
 export const createBook = async (req: Request<{}, {}, CreateBookRequest>, res: Response) => {
   try {
     const { title, author, isbn, publishedYear, available, description } = req.body;
-
     const existingBook = await Book.findOne({ isbn }).exec();
     if (existingBook) {
       return res.status(400).json({ message: 'Book with this ISBN already exists' });

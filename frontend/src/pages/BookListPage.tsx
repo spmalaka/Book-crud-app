@@ -1,0 +1,174 @@
+import React, { useState, useEffect } from 'react';
+import type { Book, PaginationParams, ApiError } from '../types/book';
+import { bookAPI } from '../services/api';
+import BookList from '../components/BookList';
+import BookForm from '../components/BookForm';
+import Pagination from '../components/Pagination';
+import SearchBar from '../components/Searchbar';
+
+const BookListPage: React.FC = () => {
+  const [books, setBooks] = useState<Book[]>([]);
+  const [selectedBook, setSelectedBook] = useState<Book | null>(null);
+  const [isFormOpen, setIsFormOpen] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState<string>('');
+  const [pagination, setPagination] = useState({
+    currentPage: 1,
+    totalPages: 1,
+    totalItems: 0,
+    hasNext: false,
+    hasPrev: false
+  });
+  const [searchTerm, setSearchTerm] = useState('');
+
+  const fetchBooks = async (page: number = 1, search: string = '') => {
+    setIsLoading(true);
+    setError('');
+    try {
+      const params: PaginationParams = { page, limit: 6 }; // Show 6 books per page
+      if (search) params.search = search;
+      
+      const response = await bookAPI.getBooks(params);
+      setBooks(response.data);
+      setPagination(response.pagination);
+    } catch (err) {
+      setError('Failed to fetch books');
+      console.error('Error fetching books:', err);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchBooks();
+  }, []);
+
+  const handleSearch = (search: string) => {
+    setSearchTerm(search);
+    fetchBooks(1, search);
+  };
+
+  const handleCreate = () => {
+    console.log("create button clicked");
+    setSelectedBook(null);
+    setIsFormOpen(true);
+  };
+
+  const handleEdit = (book: Book) => {
+    setSelectedBook(book);
+    setIsFormOpen(true);
+  };
+
+  const handleDelete = async (id: string) => {
+    if (!window.confirm('Are you sure you want to delete this book?')) return;
+
+    try {
+      await bookAPI.deleteBook(id);
+      await fetchBooks(pagination.currentPage, searchTerm);
+      setError('');
+    } catch (err) {
+      const error = err as ApiError;
+      setError(error.message || 'Failed to delete book');
+    }
+  };
+
+  const handleFormSubmit = async (data: any) => {
+    try {
+      if (selectedBook) {
+        await bookAPI.updateBook(selectedBook._id, data);
+      } else {
+        await bookAPI.createBook(data);
+      }
+      setIsFormOpen(false);
+      setSelectedBook(null);
+      await fetchBooks(pagination.currentPage, searchTerm);
+      setError('');
+    } catch (err) {
+      const error = err as ApiError;
+      setError(error.message || 'Failed to save book');
+    }
+  };
+
+  const handlePageChange = (page: number) => {
+    fetchBooks(page, searchTerm);
+  };
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 py-8">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Header */}
+        <div className="text-center mb-8">
+          <h1 className="text-4xl font-bold text-gray-900 mb-2">Library Manager</h1>
+          <p className="text-lg text-gray-600">Manage your book collection with ease</p>
+        </div>
+
+        {/* Search and Add Button */}
+        <div className="mb-8 bg-white rounded-lg shadow-sm p-6">
+          <div className="flex flex-col sm:flex-row justify-between items-center space-y-4 sm:space-y-0">
+            <SearchBar onSearch={handleSearch} />
+            <button
+              onClick={handleCreate}
+              className="flex items-center space-x-2 px-6 py-3 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors shadow-md"
+            >
+              <span>+</span>
+              <span>Add Book</span>
+            </button>
+          </div>
+        </div>
+
+        {/* Error Message */}
+        {error && (
+          <div className="mb-6 p-4 bg-red-100 border border-red-400 text-red-700 rounded-lg">
+            {error}
+          </div>
+        )}
+
+        {/* Book Form Modal */}
+        {isFormOpen && (
+          <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
+            <div className="bg-white rounded-lg max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+              <div className="p-6">
+                <h2 className="text-2xl font-bold mb-4">
+                  {selectedBook ? 'Edit Book' : 'Add New Book'}
+                </h2>
+                <BookForm
+                  book={selectedBook || undefined}
+                  onSubmit={handleFormSubmit}
+                  onCancel={() => {
+                    setIsFormOpen(false);
+                    setSelectedBook(null);
+                  }}
+                  isLoading={isLoading}
+                />
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Books Grid */}
+        <div className="mb-8">
+          <BookList
+            books={books}
+            onEdit={handleEdit}
+            onDelete={handleDelete}
+            isLoading={isLoading}
+          />
+        </div>
+
+        {/* Pagination */}
+        {pagination.totalPages > 1 && (
+          <div className="bg-white rounded-lg shadow-sm p-6">
+            <Pagination
+              currentPage={pagination.currentPage}
+              totalPages={pagination.totalPages}
+              totalItems={pagination.totalItems}
+              onPageChange={handlePageChange}
+            />
+          </div>
+        )}
+      </div>
+    </div>
+  );
+};
+
+export default BookListPage;
