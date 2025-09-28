@@ -16,6 +16,18 @@ app.use(express.json());
 // Routes
 app.use('/api/books', bookRoutes);
 
+// Root route 
+app.get('/', (req, res) => {
+  res.json({ 
+    message: 'Book CRUD API is running!',
+    endpoints: {
+      books: '/api/books',
+      health: '/api/health'
+    },
+    timestamp: new Date().toISOString()
+  });
+});
+
 // Health check
 app.get('/api/health', (req, res) => {
   res.json({ message: 'Server is running!' });
