@@ -6,6 +6,8 @@ import BookList from '../components/BookList';
 import BookForm from '../components/BookForm';
 import Pagination from '../components/Pagination';
 import SearchBar from '../components/Searchbar';
+import Filter from '../components/Filter';
+import type{ FilterOption } from '../components/Filter';
 
 const BookListPage: React.FC = () => {
   const [books, setBooks] = useState<Book[]>([]);
@@ -21,8 +23,9 @@ const BookListPage: React.FC = () => {
     hasPrev: false
   });
   const [searchTerm, setSearchTerm] = useState('');
+  const [selectedFilter, setSelectedFilter] = useState<FilterOption>('all');
 
-  const fetchBooks = async (page: number = 1, search: string = '') => {
+  const fetchBooks = async (page: number = 1, search: string = '', filter: FilterOption = 'all') => {
     setIsLoading(true);
     setError('');
     try {
@@ -30,8 +33,28 @@ const BookListPage: React.FC = () => {
       if (search) params.search = search;
       
       const response = await bookAPI.getBooks(params);
+       // Apply client-side filtering
+      let filteredBooks = response.data;
+      if (filter === 'available') {
+        filteredBooks = response.data.filter(book => book.available);
+      } else if (filter === 'unavailable') {
+        filteredBooks = response.data.filter(book => !book.available);
+      }
+      
+      // Update pagination based on filtered results
+      const totalFilteredItems = filter === 'all' 
+        ? response.pagination.totalItems 
+        : filteredBooks.length;
+      const totalFilteredPages = Math.ceil(totalFilteredItems / 8);
+
       setBooks(response.data);
-      setPagination(response.pagination);
+      setPagination({
+        currentPage: page,
+        totalPages: totalFilteredPages,
+        totalItems: totalFilteredItems,
+        hasNext: page < totalFilteredPages,
+        hasPrev: page > 1
+      });
     } catch (err) {
       setError('Failed to fetch books');
       console.error('Error fetching books:', err);
@@ -46,7 +69,12 @@ const BookListPage: React.FC = () => {
 
   const handleSearch = (search: string) => {
     setSearchTerm(search);
-    fetchBooks(1, search);
+    fetchBooks(1, search, selectedFilter);
+  };
+
+  const handleFilterChange = (filter: FilterOption) => {
+    setSelectedFilter(filter);
+    fetchBooks(1, searchTerm, filter);
   };
 
   const handleCreate = () => {
@@ -64,7 +92,7 @@ const BookListPage: React.FC = () => {
 
     try {
       await bookAPI.deleteBook(id);
-      await fetchBooks(pagination.currentPage, searchTerm);
+      await fetchBooks(pagination.currentPage, searchTerm, selectedFilter);
       setError('');
     } catch (err) {
       const error = err as ApiError;
@@ -90,7 +118,7 @@ const BookListPage: React.FC = () => {
   };
 
   const handlePageChange = (page: number) => {
-    fetchBooks(page, searchTerm);
+    fetchBooks(page, searchTerm, selectedFilter);
   };
 
   return (
@@ -106,6 +134,10 @@ const BookListPage: React.FC = () => {
         <div className="mb-8 bg-white rounded-lg shadow-sm p-4">
           <div className="flex flex-col sm:flex-row justify-between gap-4 space-y-4 sm:space-y-0">
             <SearchBar onSearch={handleSearch} />
+            <Filter
+                selectedFilter={selectedFilter}
+                onFilterChange={handleFilterChange}
+              />
             <button
               onClick={handleCreate}
               className="inline-flex items-center justify-center gap-2 p-2 whitespace-nowrap bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors shadow-md"

@@ -19,6 +19,8 @@ export interface CreateBookRequest {
   description?: string;
 }
 
+export type FilterOption = 'all' | 'available' | 'unavailable';
+
 export interface UpdateBookRequest extends Partial<CreateBookRequest> {}
 
 export interface PaginationParams {
