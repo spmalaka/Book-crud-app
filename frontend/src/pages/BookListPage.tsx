@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { Plus } from 'lucide-react';
 import type { Book, PaginationParams, ApiError } from '../types/book';
 import { bookAPI } from '../services/api';
 import BookList from '../components/BookList';
@@ -103,14 +104,14 @@ const BookListPage: React.FC = () => {
 
         {/* Search and Add Button */}
         <div className="mb-8 bg-white rounded-lg shadow-sm p-4">
-          <div className="flex flex-col sm:flex-row justify-between items-center space-y-4 sm:space-y-0">
+          <div className="flex flex-col sm:flex-row justify-between gap-4 space-y-4 sm:space-y-0">
             <SearchBar onSearch={handleSearch} />
             <button
               onClick={handleCreate}
-              className="flex items-center space-x-2 px-6 py-3 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors shadow-md"
+              className="inline-flex items-center justify-center gap-2 p-2 whitespace-nowrap bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors shadow-md"
             >
-              <span>+</span>
-              <span>Add Book</span>
+              <Plus className="h-4 w-4 mr-2" />
+              Add Book
             </button>
           </div>
         </div>
@@ -125,8 +126,8 @@ const BookListPage: React.FC = () => {
         {/* Book Form Modal */}
         {isFormOpen && (
           <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
-            <div className="bg-white rounded-lg max-w-2xl w-full max-h-[90vh] overflow-y-auto">
-              <div className="p-6">
+            <div className="bg-white rounded-lg max-w-lg w-full max-h-[100vh] overflow-y-auto">
+              <div className="p-2">
                 <h2 className="text-2xl font-bold mb-4">
                   {selectedBook ? 'Edit Book' : 'Add New Book'}
                 </h2>

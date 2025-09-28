@@ -68,122 +68,126 @@ const BookForm: React.FC<BookFormProps> = ({ book, onSubmit, onCancel, isLoading
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6 bg-white p-6 rounded-lg shadow-md">
-      <div>
-        <label htmlFor="title" className="block text-sm font-medium text-gray-700">
-          Title *
-        </label>
-        <input
-          type="text"
-          id="title"
-          name="title"
-          value={formData.title}
-          onChange={handleChange}
-          className={`mt-1 block w-full rounded-md border p-2 ${
-            errors.title ? 'border-red-500' : 'border-gray-300'
-          }`}
-        />
-        {errors.title && <p className="text-red-500 text-sm mt-1">{errors.title}</p>}
-      </div>
+    <form onSubmit={handleSubmit} className="space-y-6 bg-white p-2 rounded-lg shadow-md">
+        <div className="grid gap-4">
+            <div className="space-y-2">
+                <label htmlFor="title" className="block text-sm font-medium text-gray-700">
+                Title *
+                </label>
+                <input
+                type="text"
+                id="title"
+                name="title"
+                value={formData.title}
+                onChange={handleChange}
+                className={`mt-1 block w-full rounded-md border p-2 ${
+                    errors.title ? 'border-red-500' : 'border-gray-300'
+                }`}
+                />
+                {errors.title && <p className="text-red-500 text-sm mt-1">{errors.title}</p>}
+            </div>
 
-      <div>
-        <label htmlFor="author" className="block text-sm font-medium text-gray-700">
-          Author *
-        </label>
-        <input
-          type="text"
-          id="author"
-          name="author"
-          value={formData.author}
-          onChange={handleChange}
-          className={`mt-1 block w-full rounded-md border p-2 ${
-            errors.author ? 'border-red-500' : 'border-gray-300'
-          }`}
-        />
-        {errors.author && <p className="text-red-500 text-sm mt-1">{errors.author}</p>}
-      </div>
+            <div className="space-y-2">
+                <label htmlFor="author" className="block text-sm font-medium text-gray-700">
+                Author *
+                </label>
+                <input
+                type="text"
+                id="author"
+                name="author"
+                value={formData.author}
+                onChange={handleChange}
+                className={`mt-1 block w-full rounded-md border p-2 ${
+                    errors.author ? 'border-red-500' : 'border-gray-300'
+                }`}
+                />
+                {errors.author && <p className="text-red-500 text-sm mt-1">{errors.author}</p>}
+            </div>
 
-      <div>
-        <label htmlFor="isbn" className="block text-sm font-medium text-gray-700">
-          ISBN *
-        </label>
-        <input
-          type="text"
-          id="isbn"
-          name="isbn"
-          value={formData.isbn}
-          onChange={handleChange}
-          className={`mt-1 block w-full rounded-md border p-2 ${
-            errors.isbn ? 'border-red-500' : 'border-gray-300'
-          }`}
-        />
-        {errors.isbn && <p className="text-red-500 text-sm mt-1">{errors.isbn}</p>}
-      </div>
+            <div className="grid gap-2 grid-cols-2">
+                <div className="space-y-2">
+                    <label htmlFor="isbn" className="block text-sm font-medium text-gray-700">
+                    ISBN *
+                    </label>
+                    <input
+                    type="text"
+                    id="isbn"
+                    name="isbn"
+                    value={formData.isbn}
+                    onChange={handleChange}
+                    className={`mt-1 block w-full rounded-md border p-2 ${
+                        errors.isbn ? 'border-red-500' : 'border-gray-300'
+                    }`}
+                    />
+                    {errors.isbn && <p className="text-red-500 text-sm mt-1">{errors.isbn}</p>}
+                </div>
 
-      <div>
-        <label htmlFor="publishedYear" className="block text-sm font-medium text-gray-700">
-          Published Year *
-        </label>
-        <input
-          type="number"
-          id="publishedYear"
-          name="publishedYear"
-          value={formData.publishedYear}
-          onChange={handleChange}
-          min="1000"
-          max={new Date().getFullYear()}
-          className={`mt-1 block w-full rounded-md border p-2 ${
-            errors.publishedYear ? 'border-red-500' : 'border-gray-300'
-          }`}
-        />
-        {errors.publishedYear && <p className="text-red-500 text-sm mt-1">{errors.publishedYear}</p>}
-      </div>
+                <div className="space-y-2">
+                    <label htmlFor="publishedYear" className="block text-sm font-medium text-gray-700">
+                    Published Year *
+                    </label>
+                    <input
+                    type="number"
+                    id="publishedYear"
+                    name="publishedYear"
+                    value={formData.publishedYear}
+                    onChange={handleChange}
+                    min="1000"
+                    max={new Date().getFullYear()}
+                    className={`mt-1 block w-full rounded-md border p-2 ${
+                        errors.publishedYear ? 'border-red-500' : 'border-gray-300'
+                    }`}
+                    />
+                    {errors.publishedYear && <p className="text-red-500 text-sm mt-1">{errors.publishedYear}</p>}
+                </div>
 
-      <div>
-        <label htmlFor="description" className="block text-sm font-medium text-gray-700">
-          Description
-        </label>
-        <textarea
-          id="description"
-          name="description"
-          rows={3}
-          value={formData.description}
-          onChange={handleChange}
-          className="mt-1 block w-full rounded-md border border-gray-300 p-2"
-        />
-      </div>
+            </div>
+      
+            <div className="space-y-2">
+                <label htmlFor="description" className="block text-sm font-medium text-gray-700">
+                    Description
+                </label>
+                <textarea
+                id="description"
+                name="description"
+                rows={3}
+                value={formData.description}
+                onChange={handleChange}
+                className="mt-1 block w-full rounded-md border border-gray-300 p-2"
+                />
+            </div>
 
-      <div className="flex items-center">
-        <input
-          type="checkbox"
-          id="available"
-          name="available"
-          checked={formData.available}
-          onChange={handleChange}
-          className="h-4 w-4 text-blue-600 border-gray-300 rounded"
-        />
-        <label htmlFor="available" className="ml-2 block text-sm text-gray-700">
-          Available for checkout
-        </label>
-      </div>
-
-      <div className="flex justify-end space-x-4">
-        <button
-          type="button"
-          onClick={onCancel}
-          className="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-100 rounded-md hover:bg-gray-200"
-          disabled={isLoading}
-        >
-          Cancel
-        </button>
-        <button
-          type="submit"
-          disabled={isLoading}
-          className="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-md hover:bg-blue-700 disabled:opacity-50"
-        >
-          {isLoading ? 'Saving...' : book ? 'Update Book' : 'Create Book'}
-        </button>
-      </div>
+            <div className="flex items-center">
+                <input
+                type="checkbox"
+                id="available"
+                name="available"
+                checked={formData.available}
+                onChange={handleChange}
+                className="h-4 w-4 text-blue-600 border-gray-300 rounded"
+                />
+                <label htmlFor="available" className="ml-2 block text-sm text-gray-700">
+                Available for checkout
+                </label>
+            </div>
+        </div>
+        <div className="flex justify-end space-x-4">
+            <button
+                type="button"
+                onClick={onCancel}
+                className="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-200 rounded-md hover:bg-gray-300"
+                disabled={isLoading}
+            >
+            Cancel
+            </button>
+            <button
+                type="submit"
+                disabled={isLoading}
+                className="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-md hover:bg-blue-700 disabled:opacity-50"
+            >
+                {isLoading ? 'Saving...' : book ? 'Update Book' : 'Create Book'}
+            </button>
+        </div>
     </form>
   );
 };

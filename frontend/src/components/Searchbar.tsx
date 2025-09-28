@@ -18,7 +18,7 @@ const SearchBar: React.FC<SearchBarProps> = ({ onSearch }) => {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="flex-1 max-w-2xl">
+    <form onSubmit={handleSubmit} className="w-full">
       <div className="relative">
         <input
           type="text"

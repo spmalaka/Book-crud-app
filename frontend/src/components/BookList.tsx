@@ -29,7 +29,7 @@ const BookList: React.FC<BookListProps> = ({ books, onEdit, onDelete, isLoading 
   }
 
   return (
-    <div className="grid gap-2 md:grid-cols-4 lg:grid-cols-4">
+    <div className="grid gap-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
       {books.map((book) => (
         <div key={book._id} className="bg-white rounded-lg shadow-sm border border-gray-200 hover:shadow-md transition-shadow">
             <div className="p-4">
