@@ -25,7 +25,7 @@ const BookListPage: React.FC = () => {
     setIsLoading(true);
     setError('');
     try {
-      const params: PaginationParams = { page, limit: 6 }; // Show 6 books per page
+      const params: PaginationParams = { page, limit: 8 }; 
       if (search) params.search = search;
       
       const response = await bookAPI.getBooks(params);
@@ -49,7 +49,6 @@ const BookListPage: React.FC = () => {
   };
 
   const handleCreate = () => {
-    console.log("create button clicked");
     setSelectedBook(null);
     setIsFormOpen(true);
   };
@@ -95,7 +94,7 @@ const BookListPage: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 py-8">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-8xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center mb-8">
           <h1 className="text-4xl font-bold text-gray-900 mb-2">Library Manager</h1>
@@ -103,7 +102,7 @@ const BookListPage: React.FC = () => {
         </div>
 
         {/* Search and Add Button */}
-        <div className="mb-8 bg-white rounded-lg shadow-sm p-6">
+        <div className="mb-8 bg-white rounded-lg shadow-sm p-4">
           <div className="flex flex-col sm:flex-row justify-between items-center space-y-4 sm:space-y-0">
             <SearchBar onSearch={handleSearch} />
             <button
