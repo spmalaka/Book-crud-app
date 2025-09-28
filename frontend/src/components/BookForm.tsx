@@ -54,7 +54,7 @@ const BookForm: React.FC<BookFormProps> = ({ book, onSubmit, onCancel, isLoading
     try {
       await onSubmit(formData);
     } catch (error) {
-      // Error handling is done in parent component
+      
     }
   };
 
