@@ -9,8 +9,18 @@ dotenv.config();
 const app = express();
 const PORT = process.env.PORT || 5000;
 
+const corsOptions = {
+  origin: [
+    'https://book-crud-frontend.onrender.com',
+    'http://localhost:3000',
+    'https://book-crud-app-kh6u.onrender.com'
+  ],
+  credentials: true
+};
+
+
 // Middleware
-app.use(cors());
+app.use(cors(corsOptions));
 app.use(express.json());
 
 // Routes
