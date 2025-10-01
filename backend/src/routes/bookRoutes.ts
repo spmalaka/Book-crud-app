@@ -6,13 +6,14 @@ import {
   updateBook,
   deleteBook
 } from '../controllers/bookController.js';
+import { authenticate } from '../middleware/auth.js';
 
 const router = Router();
 
 router.get('/', getAllBooks);
 router.get('/:id', getBookById);
-router.post('/', createBook);
-router.put('/:id', updateBook);
-router.delete('/:id', deleteBook);
+router.post('/', authenticate, createBook);
+router.put('/:id', authenticate, updateBook);
+router.delete('/:id', authenticate, deleteBook);
 
 export default router;
