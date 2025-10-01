@@ -41,8 +41,36 @@ export interface PaginatedResponse<T> {
   };
 }
 
-export interface AuthRequest extends Request {
-  user?: any;
+export type { BookDocument };
+
+// Authentication Types
+export interface User {
+  _id: string;
+  name: string;
+  email: string;
+  createdAt: Date;
+  updatedAt: Date;
 }
 
-export type { BookDocument };
+export interface RegisterRequest {
+  name: string;
+  email: string;
+  password: string;
+}
+
+export interface LoginRequest {
+  email: string;
+  password: string;
+}
+
+export interface AuthResponse {
+  user: User;
+  token: string;
+}
+
+export interface AuthRequest extends Request {
+  user?: {
+    userId: string;
+    email: string;
+  };
+}
