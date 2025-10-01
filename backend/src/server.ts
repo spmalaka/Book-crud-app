@@ -12,7 +12,7 @@ const PORT = process.env.PORT || 5000;
 const corsOptions = {
   origin: [
     'https://book-crud-frontend.onrender.com',
-    'http://localhost:3000',
+    'http://localhost:5173',
     'https://book-crud-app-kh6u.onrender.com'
   ],
   credentials: true
