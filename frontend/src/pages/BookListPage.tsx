@@ -8,6 +8,7 @@ import Pagination from '../components/Pagination';
 import SearchBar from '../components/Searchbar';
 import Filter from '../components/Filter';
 import type{ FilterOption } from '../components/Filter';
+import { useAuthStore } from '../stores/authStore';
 
 const BookListPage: React.FC = () => {
   const [books, setBooks] = useState<Book[]>([]);
@@ -24,8 +25,10 @@ const BookListPage: React.FC = () => {
   });
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedFilter, setSelectedFilter] = useState<FilterOption>('all');
+  const { isAuthenticated } = useAuthStore();
 
   const fetchBooks = async (page: number = 1, search: string = '', filter: FilterOption = 'all') => {
+    if (!isAuthenticated) return;
     setIsLoading(true);
     setError('');
     try {
@@ -64,8 +67,12 @@ const BookListPage: React.FC = () => {
   };
 
   useEffect(() => {
-    fetchBooks();
-  }, []);
+    if (isAuthenticated) {
+      fetchBooks();
+    } else {
+      setBooks([]); // Clear books when logged out
+    }
+  }, [isAuthenticated]);
 
   const handleSearch = (search: string) => {
     setSearchTerm(search);
@@ -78,17 +85,19 @@ const BookListPage: React.FC = () => {
   };
 
   const handleCreate = () => {
+    if (!isAuthenticated) return;
     setSelectedBook(null);
     setIsFormOpen(true);
   };
 
   const handleEdit = (book: Book) => {
+    if (!isAuthenticated) return;
     setSelectedBook(book);
     setIsFormOpen(true);
   };
 
   const handleDelete = async (id: string) => {
-    if (!window.confirm('Are you sure you want to delete this book?')) return;
+    if (!isAuthenticated || !window.confirm('Are you sure you want to delete this book?')) return;
 
     try {
       await bookAPI.deleteBook(id);
@@ -101,6 +110,8 @@ const BookListPage: React.FC = () => {
   };
 
   const handleFormSubmit = async (data: any) => {
+    if (!isAuthenticated) return;
+
     try {
       if (selectedBook) {
         await bookAPI.updateBook(selectedBook._id, data);
@@ -155,8 +166,30 @@ const BookListPage: React.FC = () => {
           </div>
         )}
 
+         {/* Authentication Required Message */}
+        {!isAuthenticated && (
+          <div className="mb-6 p-6 bg-yellow-50 border border-yellow-200 rounded-lg text-center">
+            <h3 className="text-lg font-medium text-yellow-800 mb-2">
+              Authentication Required
+            </h3>
+            <p className="text-yellow-700">
+              Please <a href="/login" className="text-blue-600 hover:underline">login</a> or{' '}
+              <a href="/register" className="text-blue-600 hover:underline">register</a> to view and manage books.
+            </p>
+          </div>
+        )}
+
+        {/* Results Summary */}
+        {isAuthenticated && (
+          <div className="mb-4 text-sm text-gray-600">
+            Showing {books.length} of {pagination.totalItems} books
+            {selectedFilter !== 'all' && ` (${selectedFilter} only)`}
+            {searchTerm && ` matching "${searchTerm}"`}
+          </div>
+        )}
+
         {/* Book Form Modal */}
-        {isFormOpen && (
+        {isFormOpen && isAuthenticated &&(
           <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
             <div className="bg-white rounded-lg max-w-lg w-full max-h-[100vh] overflow-y-auto">
               <div className="p-2">
