@@ -29,7 +29,7 @@ const BookListPage: React.FC = () => {
     setIsLoading(true);
     setError('');
     try {
-      const params: PaginationParams = { page, limit: 8 }; 
+      const params: PaginationParams = { page, limit: 6 }; 
       if (search) params.search = search;
       
       const response = await bookAPI.getBooks(params);
@@ -45,7 +45,7 @@ const BookListPage: React.FC = () => {
       const totalFilteredItems = filter === 'all' 
         ? response.pagination.totalItems 
         : filteredBooks.length;
-      const totalFilteredPages = Math.ceil(totalFilteredItems / 8);
+      const totalFilteredPages = Math.ceil(totalFilteredItems / 6);
 
       setBooks(response.data);
       setPagination({
