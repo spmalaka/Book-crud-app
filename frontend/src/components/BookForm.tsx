@@ -115,11 +115,13 @@ const BookForm: React.FC<BookFormProps> = ({ book, onSubmit, onCancel, isLoading
                     name="isbn"
                     value={formData.isbn}
                     onChange={handleChange}
-                    className={`mt-1 block w-full rounded-md border p-2 ${
-                        errors.isbn ? 'border-red-500' : 'border-gray-300'
+                    className={`w-full px-3 py-2 border rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 ${
+                      errors.isbn ? 'border-red-500' : 'border-gray-300'
                     }`}
+                    placeholder="978-0-452-28423-4"
                     />
                     {errors.isbn && <p className="text-red-500 text-sm mt-1">{errors.isbn}</p>}
+                    <p className="text-xs text-gray-500 mt-1">Format: 10 or 13 digits with optional dashes</p>
                 </div>
 
                 <div className="space-y-2">
