@@ -5,9 +5,9 @@ import { bookAPI } from '../services/api';
 import BookList from '../components/BookList';
 import BookForm from '../components/BookForm';
 import Pagination from '../components/Pagination';
-import SearchBar from '../components/Searchbar';
-import Filter from '../components/Filter';
-import type{ FilterOption } from '../components/Filter';
+import SearchBar from '../components/header/Searchbar';
+import Filter from '../components/header/Filter';
+import type{ FilterOption } from '../components/header/Filter';
 import { useAuthStore } from '../stores/authStore';
 
 const BookListPage: React.FC = () => {
@@ -36,13 +36,20 @@ const BookListPage: React.FC = () => {
       if (search) params.search = search;
       
       const response = await bookAPI.getBooks(params);
+      
        // Apply client-side filtering
       let filteredBooks = response.data;
+      console.log('🔄 Before filtering:', filteredBooks.length, 'books');
+
       if (filter === 'available') {
         filteredBooks = response.data.filter(book => book.available);
+        console.log('✅ Available books:', filteredBooks.length);
       } else if (filter === 'unavailable') {
         filteredBooks = response.data.filter(book => !book.available);
+        console.log('✅ Unvailable books:', filteredBooks.length);
       }
+
+      setBooks(filteredBooks);
       
       // Update pagination based on filtered results
       const totalFilteredItems = filter === 'all' 
@@ -50,7 +57,6 @@ const BookListPage: React.FC = () => {
         : filteredBooks.length;
       const totalFilteredPages = Math.ceil(totalFilteredItems / 6);
 
-      setBooks(response.data);
       setPagination({
         currentPage: page,
         totalPages: totalFilteredPages,
