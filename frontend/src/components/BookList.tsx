@@ -1,6 +1,7 @@
 import React from 'react';
-import { Trash, SquarePen, BookOpen, Calendar } from 'lucide-react';
+import { Trash, SquarePen, BookOpen, Calendar, ChevronUp, ChevronDown } from 'lucide-react';
 import type { Book } from '../types/book';
+import { useState } from 'react';
 
 interface BookListProps {
   books: Book[];
@@ -10,6 +11,8 @@ interface BookListProps {
 }
 
 const BookList: React.FC<BookListProps> = ({ books, onEdit, onDelete, isLoading }) => {
+  const [isExpanded, setIsExpanded] = useState(false);
+
   if (isLoading) {
     return (
       <div className="flex justify-center items-center py-12">
@@ -53,21 +56,36 @@ const BookList: React.FC<BookListProps> = ({ books, onEdit, onDelete, isLoading 
                             ? 'bg-green-100 text-green-800' 
                             : 'bg-red-100 text-red-800'
                             }`}>
-                                {book.available ? 'Available' : 'Checked Out'}
+                                {book.available ? 'Available' : 'Not Available'}
                         </span>
                     </div>
                    
                 </div>
 
                 {/* Description */}
-                {book.description && (
-                <p className="text-gray-600 text-sm mb-6 line-clamp-3 leading-relaxed">
+                {book.description && ( 
+                 <p
+                    className={`text-gray-600 text-sm leading-relaxed transition-all duration-300 ${
+                      isExpanded ? "line-clamp-none" : "line-clamp-2"
+                    }`}
+                  >
                     {book.description}
-                </p>
+                  </p>
                 )}
 
+                  {/* Only show button if text is long enough */}
+                  {book.description && book.description?.length > 120 && (
+                    <button
+                      onClick={() => setIsExpanded(!isExpanded)}
+                      className="text-blue-600 text-xs font-bold flex items-center"
+                    >
+                      {isExpanded ? "Show less" : "Show more"}
+                      {isExpanded ? <ChevronUp className="ml-1" size={16} /> : <ChevronDown className="ml-1" size={16} />}
+                    </button>
+                  )}
+
                 {/* ISBN */}
-                <div className="mb-4 flex justify-between">
+                <div className="mb-4 mt-4 flex justify-between">
                     <div>
                         <span className="text-sm font-medium text-gray-500">ISBN:</span>
                         <span className="text-sm text-gray-700 ml-2 font-mono">{book.isbn}</span>
