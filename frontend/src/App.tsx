@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import { useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { useAuthStore } from './stores/authStore';
 import BookListPage from './pages/BookListPage';
@@ -37,7 +37,8 @@ function App() {
             <Route 
               path="/login" 
               element={
-                !isAuthenticated ? <LoginForm /> : <Navigate to="/" replace />
+                !isAuthenticated ? 
+                <LoginForm /> : <Navigate to="/" replace />
               } 
             />
             <Route 
