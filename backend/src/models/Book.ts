@@ -29,7 +29,7 @@ const BookSchema: Schema = new Schema({
     type: String,
     required: [true, 'ISBN is required'],
     unique: true,
-    match: [/^(?:\d{10}|\d{13})$/, 'Please provide a valid ISBN (10 or 13 digits)']
+    match: [/^(?:\d{10}|\d{13}|(?:\d{3}-)?\d{1,5}-\d{1,7}-\d{1,7}-\d{1,3})$/, 'Please provide a valid ISBN (10 or 13 digits with optional dashes)']
   },
   publishedYear: {
     type: Number,
