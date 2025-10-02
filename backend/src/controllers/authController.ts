@@ -25,7 +25,7 @@ export const register = async (req: Request<{}, {}, RegisterRequest>, res: Respo
 
     // Generate token
     const token = generateToken({ userId: user._id.toString(), email: user.email });
-    console.log(token);
+    
 
     const response: AuthResponse = {
       user: {
@@ -52,7 +52,6 @@ export const login = async (req: Request<{}, {}, LoginRequest>, res: Response) =
     }
 
     const { email, password } = req.body;
-
     // Find user
     const user = await User.findOne({ email });
     if (!user) {
