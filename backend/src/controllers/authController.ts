@@ -25,6 +25,7 @@ export const register = async (req: Request<{}, {}, RegisterRequest>, res: Respo
 
     // Generate token
     const token = generateToken({ userId: user._id.toString(), email: user.email });
+    console.log(token);
 
     const response: AuthResponse = {
       user: {
