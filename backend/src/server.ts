@@ -3,6 +3,7 @@ import cors from 'cors';
 import dotenv from 'dotenv';
 import connectDB from './config/database.js';
 import bookRoutes from './routes/bookRoutes.js';
+import authRoutes from './routes/authRoutes.js'; 
 
 dotenv.config();
 
@@ -12,7 +13,7 @@ const PORT = process.env.PORT || 5000;
 const corsOptions = {
   origin: [
     'https://book-crud-frontend.onrender.com',
-    'http://localhost:3000',
+    'http://localhost:5173',
     'https://book-crud-app-kh6u.onrender.com'
   ],
   credentials: true
@@ -25,6 +26,7 @@ app.use(express.json());
 
 // Routes
 app.use('/api/books', bookRoutes);
+app.use('/api/auth', authRoutes);
 
 // Root route 
 app.get('/', (req, res) => {
