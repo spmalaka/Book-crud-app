@@ -29,7 +29,7 @@ const BookList: React.FC<BookListProps> = ({ books, onEdit, onDelete, isLoading 
   }
 
   return (
-    <div className="grid gap-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+    <div className="grid gap-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3">
       {books.map((book) => (
         <div key={book._id} className="bg-white rounded-lg shadow-sm border border-gray-200 hover:shadow-md transition-shadow">
             <div className="p-4">
@@ -95,21 +95,6 @@ const BookList: React.FC<BookListProps> = ({ books, onEdit, onDelete, isLoading 
                     </div>
                 </div>
 
-                {/* Action Buttons 
-                <div className="flex space-x-2 pt-4 border-t border-gray-100">
-                <button
-                    onClick={() => onEdit(book)}
-                    className="flex-1 px-4 py-2 text-sm font-medium text-blue-600 bg-blue-50 rounded-md hover:bg-blue-100 transition-colors"
-                >
-                    Edit
-                </button>
-                <button
-                    onClick={() => onDelete(book._id)}
-                    className="flex-1 px-4 py-2 text-sm font-medium text-red-600 bg-red-50 rounded-md hover:bg-red-100 transition-colors"
-                >
-                    <Trash className="w-4 h-4"/>
-                </button>
-                </div>*/}
 
                 {/* Added Date */}
                 <div className="text-xs text-gray-400 mt-3">
