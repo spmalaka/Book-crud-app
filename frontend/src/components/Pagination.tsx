@@ -10,7 +10,6 @@ interface PaginationProps {
 const Pagination: React.FC<PaginationProps> = ({ 
   currentPage, 
   totalPages, 
-  totalItems, 
   onPageChange 
 }) => {
   const pages = [];
@@ -28,11 +27,7 @@ const Pagination: React.FC<PaginationProps> = ({
   }
 
   return (
-    <div className="flex flex-col sm:flex-row items-center justify-between space-y-4 sm:space-y-0">
-      <div className="text-sm text-gray-600">
-        Showing {((currentPage - 1) * 6) + 1} to {Math.min(currentPage * 6, totalItems)} of {totalItems} books
-      </div>
-      
+    <div className="flex justify-center">      
       <div className="flex items-center space-x-1">
         <button
           onClick={() => onPageChange(currentPage - 1)}
@@ -46,7 +41,7 @@ const Pagination: React.FC<PaginationProps> = ({
           <>
             <button
               onClick={() => onPageChange(1)}
-              className="px-3 py-2 rounded-lg border border-gray-300 text-gray-600 hover:bg-gray-50"
+              className="px-3 py-2 rounded-lg border border-gray-400 text-gray-900 hover:bg-gray-50"
             >
               1
             </button>
