@@ -68,7 +68,7 @@ export interface AuthResponse {
   token: string;
 }
 
-export interface AuthRequest extends Request {
+export interface AuthRequest<P = {}, ResBody = any, ReqBody = any> extends Request<P, ResBody, ReqBody>{
   user?: {
     userId: string;
     email: string;
