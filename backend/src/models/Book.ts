@@ -44,8 +44,17 @@ const BookSchema: Schema = new Schema({
   description: {
     type: String,
     maxlength: [1000, 'Description cannot be more than 1000 characters']
-  }
-}, {
+  },
+  addedBy: {
+      type: Schema.Types.ObjectId,
+      ref: 'User',
+      required: true
+    },
+    lastUpdatedBy: {
+      type: Schema.Types.ObjectId,
+      ref: 'User'
+    }
+  },  {
   timestamps: true
 });
 
