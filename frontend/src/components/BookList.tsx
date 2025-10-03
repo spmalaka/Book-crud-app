@@ -1,5 +1,5 @@
 import React from 'react';
-import { Trash, SquarePen, BookOpen, Calendar, ChevronUp, ChevronDown } from 'lucide-react';
+import {Calendar, ChevronUp, ChevronDown } from 'lucide-react';
 import type { Book } from '../types/book';
 import { useState } from 'react';
 
@@ -96,14 +96,12 @@ const BookList: React.FC<BookListProps> = ({ books, onEdit, onDelete, isLoading 
                     className="text-sm p-2 bg-blue-50 hover:bg-blue-100 rounded-lg"
                   >
                     ✏️
-                    {/*<span><SquarePen className="w-5 h-5 text-blue-600"/></span>*/}
                   </button>
                   <button
                     onClick={() => onDelete(book._id)}
                     className="text-sm p-2 bg-red-50 hover:bg-red-100 rounded-lg"
                   >
                     🗑️
-                    {/*<Trash className="w-5 h-5 text-red-600 "/>*/}
                   </button>
                   </div>  
  
