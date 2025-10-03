@@ -6,7 +6,8 @@ import type {
   BookResponse, 
   PaginationParams,
   PaginatedResponse,
-  BookDocument 
+  BookDocument,
+  AuthRequest
 } from '../types/index.js';
 
 const mapBookToResponse = (book: BookDocument): BookResponse => {
@@ -30,6 +31,7 @@ const mapBookToResponse = (book: BookDocument): BookResponse => {
 
 export const getAllBooks = async (req: Request<{}, {}, {}, PaginationParams>, res: Response) => {
   try {
+
     const page = parseInt(req.query.page as any) || 1;
     const limit = parseInt(req.query.limit as any) || 10;
     const search = req.query.search || '';
@@ -86,22 +88,25 @@ export const getBookById = async (req: Request, res: Response) => {
   }
 };
 
-export const createBook = async (req: Request<{}, {}, CreateBookRequest>, res: Response) => {
+export const createBook = async (req: AuthRequest<{}, {}, CreateBookRequest>, res: Response) => {
   try {
     const { title, author, isbn, publishedYear, available, description } = req.body;
-    console.log('📥 Received book data:', req.body);
     const existingBook = await Book.findOne({ isbn }).exec();
+    
     if (existingBook) {
       return res.status(400).json({ message: 'Book with this ISBN already exists' });
     }
 
     const book = new Book({
+      ...req.body,
       title,
       author,
       isbn,
       publishedYear,
       available: available !== undefined ? available : true,
-      description: description || undefined
+      description: description || undefined,
+      addedBy: req.user?.userId,      // Add this line
+      lastUpdatedBy: req.user?.userId
     });
 
     await book.save();
@@ -117,7 +122,7 @@ export const createBook = async (req: Request<{}, {}, CreateBookRequest>, res: R
   }
 };
 
-export const updateBook = async (req: Request<{ id: string }, {}, UpdateBookRequest>, res: Response) => {
+export const updateBook = async (req: AuthRequest<{ id: string }, {}, UpdateBookRequest>, res: Response) => {
   try {
     const { title, author, isbn, publishedYear, available, description } = req.body;
 
@@ -135,8 +140,9 @@ export const updateBook = async (req: Request<{ id: string }, {}, UpdateBookRequ
 
     const book = await Book.findByIdAndUpdate(
       req.params.id,
-      updateData,
-      { new: true, runValidators: true }
+      //updateData,
+      {...req.body, lastUpdatedBy: req.user?.userId},
+      { new: true, runValidators: true,}
     ).exec();
 
     if (!book) {
@@ -154,9 +160,10 @@ export const updateBook = async (req: Request<{ id: string }, {}, UpdateBookRequ
   }
 };
 
-export const deleteBook = async (req: Request, res: Response) => {
+export const deleteBook = async (req: AuthRequest, res: Response) => {
   try {
-    const book = await Book.findByIdAndDelete(req.params.id).exec();
+    const { id } = req.params as { id: string };
+    const book = await Book.findByIdAndDelete(id).exec();
     
     if (!book) {
       return res.status(404).json({ message: 'Book not found' });
