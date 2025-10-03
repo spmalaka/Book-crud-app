@@ -139,29 +139,33 @@ const BookListPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 py-8">
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 py-6">
       <div className="max-w-8xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="text-center mb-8">
+        <div className="text-center mb-4">
           <h1 className="text-4xl font-bold text-gray-900 mb-2">Library Manager</h1>
-          <p className="text-lg text-gray-600">Manage your book collection with ease</p>
+          <p className="text-lg text-gray-600">Manage book collection with ease</p>
         </div>
 
         {/* Search and Add Button */}
-        <div className="mb-8 bg-white rounded-lg shadow-sm p-4">
-          <div className="flex flex-col sm:flex-row justify-between gap-4 space-y-4 sm:space-y-0">
+        <div className="mb-4 rounded-lg shadow-sm p-4">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 space-y-4 sm:space-y-0">
             <SearchBar onSearch={handleSearch} />
             <Filter
                 selectedFilter={selectedFilter}
                 onFilterChange={handleFilterChange}
               />
-            <button
-              onClick={handleCreate}
-              className="inline-flex items-center justify-center gap-2 p-2 whitespace-nowrap bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors shadow-md"
-            >
-              <Plus className="h-4 w-4 mr-2" />
-              Add Book
-            </button>
+              <div className="py-2">
+                <button
+                  onClick={handleCreate}
+                  //className="inline-flex items-center justify-center gap-2 p-2 whitespace-nowrap bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors shadow-md"
+                  className="px-6 py-2 flex items-center whitespace-nowrap bg-gradient-to-br from-[#11998e] to-[#38ef7d] text-white rounded-xl text-base font-semibold cursor-pointer shadow-lg shadow-[#11998e]/30 transition-transform duration-500 ease-in-out gap-1 hover:scale-105"
+                >
+                  <Plus className="h-4 w-4 mr-2" />
+                  Add Book
+                </button>
+              </div>
+
           </div>
         </div>
 
@@ -228,7 +232,7 @@ const BookListPage: React.FC = () => {
 
         {/* Pagination */}
         {pagination.totalPages > 1 && (
-          <div className="bg-white rounded-lg shadow-sm p-6">
+          <div className="rounded-lg shadow-sm p-6">
             <Pagination
               currentPage={pagination.currentPage}
               totalPages={pagination.totalPages}
