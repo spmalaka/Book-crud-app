@@ -3,14 +3,22 @@ A full-stack book management application built with MongoDB, Express.js, React, 
 
 ✨ Features
 
-🔐 User Authentication - Register, login, and JWT-based session managemen
+🔐 User Authentication - Register, login, and JWT-based session management
+
 📖 Book Management - Full CRUD operations (Create, Read, Update, Delete)
+
 👤 User-specific Data - Books are associated with authenticated users
+
 🔍 Smart Search - Search books by title, author, or ISBN
+
 🎯 Advanced Filtering - Filter by availability status (All, Available, Unavailable)
+
 📄 Pagination - Navigate through your book collection easily
+
 🎨 Modern UI - Clean, responsive design with Tailwind CSS
+
 🛡️ Type Safety - Full TypeScript implementation
+
 📱 Responsive - Works perfectly on desktop and mobile
 
 
@@ -49,12 +57,10 @@ Prerequisites
 2. Setup Backend
     cd backend
     npm install
-    # Create .env file
     npm run dev
 
 3. Setup Frontend
     cd frontend
-    # Create .env and .env.local files
     npm install
     npm run dev
 
@@ -62,6 +68,7 @@ Prerequisites
 ⚙️ Configuration
 🔧 Environment Setup
 
+# Create .env file
 backend/.env:
 PORT=5000
 MONGODB_URI=mongodb://localhost:27017/bookstore
@@ -69,6 +76,7 @@ JWT_SECRET=your-secret-jwt-key
 JWT_EXPIRES_IN=7d
 NODE_ENV=development
 
+# Create .env and .env.local files
 frontend/.env (production):
 VITE_API_URL=https://book-crud-app-kh6u.onrender.com
 GENERATE_SOURCEMAP=false
