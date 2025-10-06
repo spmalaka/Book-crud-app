@@ -22,6 +22,7 @@ A full-stack book management application built with MongoDB, Express.js, React, 
 📱 Responsive - Works perfectly on desktop and mobile
 
 
+
 🛠️ Tech Stack
 
 Frontend
@@ -71,6 +72,7 @@ Prerequisites
 
 
 ⚙️ Configuration
+
 🔧 Environment Setup
 
 # Create .env file
@@ -93,7 +95,9 @@ VITE_API_URL=https://book-crud-app-kh6u.onrender.com
 
 GENERATE_SOURCEMAP=false
 
+
 frontend/.env.local (development, gitignored):
+
 VITE_API_URL=http://localhost:5000
 
 GENERATE_SOURCEMAP=false
@@ -111,6 +115,7 @@ GENERATE_SOURCEMAP=false
 📚 API Endpoints
 
 Authentication Endpoints
+
 POST	/api/auth/register - Register new user
 
 POST	/api/auth/login - User login
