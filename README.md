@@ -52,16 +52,21 @@ Prerequisites
 📦 Installation
 1. Clone the repository
     git clone https://github.com/spmalaka/Book-crud-app.git
+   
     cd book-crud-app
 
-2. Setup Backend
+3. Setup Backend
     cd backend
+   
     npm install
+   
     npm run dev
 
-3. Setup Frontend
+5. Setup Frontend
     cd frontend
+   
     npm install
+   
     npm run dev
 
 
@@ -70,19 +75,27 @@ Prerequisites
 
 # Create .env file
 backend/.env:
+
 PORT=5000
+
 MONGODB_URI=mongodb://localhost:27017/bookstore
+
 JWT_SECRET=your-secret-jwt-key
+
 JWT_EXPIRES_IN=7d
+
 NODE_ENV=development
 
 # Create .env and .env.local files
 frontend/.env (production):
+
 VITE_API_URL=https://book-crud-app-kh6u.onrender.com
+
 GENERATE_SOURCEMAP=false
 
 frontend/.env.local (development, gitignored):
 VITE_API_URL=http://localhost:5000
+
 GENERATE_SOURCEMAP=false
 
 
@@ -99,19 +112,30 @@ GENERATE_SOURCEMAP=false
 
 Authentication Endpoints
 POST	/api/auth/register - Register new user
+
 POST	/api/auth/login - User login
+
 GET /api/auth/me - Get current user
 
+
 Book Endpoints (Protected)
+
+
 GET /api/books - Get all books
+
 GET	/api/books/:id	Get single book by ID
+
 POST /api/books - Create new book
+
 PUT /api/books/:id - Update book
+
 DELETE /api/books/:id - Delete book
+
 
 🌐 Deployment
 
 Render.com
+
 1. Backend: Deploy as Web Service
 2. Frontend: Deploy as Static Site
 3. Database: MongoDB Atlas
