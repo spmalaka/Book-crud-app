@@ -22,7 +22,6 @@ A full-stack book management application built with MongoDB, Express.js, React, 
 📱 Responsive - Works perfectly on desktop and mobile
 
 
-
 🛠️ Tech Stack
 
 Frontend
