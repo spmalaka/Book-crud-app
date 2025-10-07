@@ -21,9 +21,10 @@ A full-stack book management application built with MongoDB, Express.js, React, 
 
 📱 Responsive - Works perfectly on desktop and mobile
 
-🚀 Live Demo
-Live application: [(https://book-crud-frontend.onrender.com)]
 
+🚀 Live Demo
+
+Live application: [(https://book-crud-frontend.onrender.com)]
 
 🛠️ Tech Stack
 
@@ -54,23 +55,25 @@ Prerequisites
 
 📦 Installation
 1. Clone the repository
-    git clone https://github.com/spmalaka/Book-crud-app.git
+       git clone https://github.com/spmalaka/Book-crud-app.git
    
-    cd book-crud-app
+       cd book-crud-app
 
 3. Setup Backend
-    cd backend
    
-    npm install
+       cd backend
    
-    npm run dev
+       npm install
+   
+       npm run dev
 
 5. Setup Frontend
-    cd frontend
    
-    npm install
+       cd frontend
    
-    npm run dev
+       npm install
+   
+       npm run dev
 
 
 ⚙️ Configuration
@@ -80,29 +83,29 @@ Prerequisites
 # Create .env file
 backend/.env:
 
-PORT=5000
+    PORT=5000
 
-MONGODB_URI=mongodb://localhost:27017/bookstore
+    MONGODB_URI=mongodb://localhost:27017/bookstore
 
-JWT_SECRET=your-secret-jwt-key
+    JWT_SECRET=your-secret-jwt-key
 
-JWT_EXPIRES_IN=7d
+    JWT_EXPIRES_IN=7d
 
-NODE_ENV=development
+    NODE_ENV=development
 
 # Create .env and .env.local files
 frontend/.env (production):
 
-VITE_API_URL=https://book-crud-app-kh6u.onrender.com
+    VITE_API_URL=https://book-crud-app-kh6u.onrender.com
 
-GENERATE_SOURCEMAP=false
+    GENERATE_SOURCEMAP=false
 
 
 frontend/.env.local (development, gitignored):
 
-VITE_API_URL=http://localhost:5000
+    VITE_API_URL=http://localhost:5000
 
-GENERATE_SOURCEMAP=false
+    GENERATE_SOURCEMAP=false
 
 
 🔐 Authentication Features
