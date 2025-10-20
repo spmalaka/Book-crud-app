@@ -4,6 +4,7 @@ import User from '../models/User.js';
 import { generateToken } from '../utils/jwt.js';
 import { RegisterRequest, LoginRequest, AuthResponse } from '../types/index.js';
 
+
 export const register = async (req: Request<{}, {}, RegisterRequest>, res: Response) => {
   try {
     const errors = validationResult(req);
@@ -13,7 +14,7 @@ export const register = async (req: Request<{}, {}, RegisterRequest>, res: Respo
 
     const { name, email, password } = req.body;
 
-    // Check if user exists
+     // Check if user exists
     const existingUser = await User.findOne({ email });
     if (existingUser) {
       return res.status(400).json({ message: 'User already exists with this email' });
@@ -27,6 +28,15 @@ export const register = async (req: Request<{}, {}, RegisterRequest>, res: Respo
     const token = generateToken({ userId: user._id.toString(), email: user.email });
     
 
+    // Set httpOnly cookie
+    res.cookie('auth_token', token, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === 'production',
+      sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
+      signed: true,
+      maxAge: 7 * 24 * 60 * 60 * 1000,
+    });
+
     const response: AuthResponse = {
       user: {
         _id: user._id.toString(),
@@ -39,6 +49,7 @@ export const register = async (req: Request<{}, {}, RegisterRequest>, res: Respo
     };
 
     res.status(201).json(response);
+
   } catch (error: any) {
     res.status(500).json({ message: 'Server error', error: error.message });
   }
@@ -52,6 +63,7 @@ export const login = async (req: Request<{}, {}, LoginRequest>, res: Response) =
     }
 
     const { email, password } = req.body;
+    
     // Find user
     const user = await User.findOne({ email });
     if (!user) {
@@ -67,6 +79,15 @@ export const login = async (req: Request<{}, {}, LoginRequest>, res: Response) =
     // Generate token
     const token = generateToken({ userId: user._id.toString(), email: user.email });
 
+    // Set httpOnly cookie
+    res.cookie('auth_token', token, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === 'production',
+      sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
+      signed: true,
+      maxAge: 7 * 24 * 60 * 60 * 1000,
+    });
+
     const response: AuthResponse = {
       user: {
         _id: user._id.toString(),
@@ -78,7 +99,8 @@ export const login = async (req: Request<{}, {}, LoginRequest>, res: Response) =
       token,
     };
 
-    res.json(response);
+   res.json(response);
+
   } catch (error: any) {
     res.status(500).json({ message: 'Server error', error: error.message });
   }
@@ -105,3 +127,4 @@ export const getMe = async (req: Request, res: Response) => {
     res.status(500).json({ message: 'Server error', error: error.message });
   }
 };
+
