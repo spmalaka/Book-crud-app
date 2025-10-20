@@ -90,6 +90,8 @@ backend/.env:
 
     JWT_SECRET=your-secret-jwt-key
 
+    SESSION_SECRET=your-cookie-signing-secret
+
     JWT_EXPIRES_IN=7d
 
     NODE_ENV=development
@@ -128,6 +130,7 @@ POST	/api/auth/login - User login
 
 GET /api/auth/me - Get current user
 
+POST /api/auth/logout - Logout and clear auth cookie
 
 Book Endpoints (Protected)
 
