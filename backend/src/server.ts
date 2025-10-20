@@ -1,6 +1,9 @@
 import express from 'express';
+import session from 'express-session';
+import cookieParser from 'cookie-parser';
 import cors from 'cors';
 import dotenv from 'dotenv';
+import mongoose from 'mongoose';
 import connectDB from './config/database.js';
 import bookRoutes from './routes/bookRoutes.js';
 import authRoutes from './routes/authRoutes.js'; 
@@ -23,6 +26,8 @@ const corsOptions = {
 // Middleware
 app.use(cors(corsOptions));
 app.use(express.json());
+app.use(cookieParser(process.env.SESSION_SECRET || 'change-me'));
+
 
 // Routes
 app.use('/api/books', bookRoutes);

@@ -43,6 +43,7 @@ export interface PaginatedResponse<T> {
 
 export type { BookDocument };
 
+
 // Authentication Types
 export interface User {
   _id: string;
@@ -51,6 +52,7 @@ export interface User {
   createdAt: Date;
   updatedAt: Date;
 }
+
 
 export interface RegisterRequest {
   name: string;
