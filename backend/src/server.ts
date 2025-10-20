@@ -1,5 +1,4 @@
 import express from 'express';
-import session from 'express-session';
 import cookieParser from 'cookie-parser';
 import cors from 'cors';
 import dotenv from 'dotenv';
@@ -7,6 +6,7 @@ import mongoose from 'mongoose';
 import connectDB from './config/database.js';
 import bookRoutes from './routes/bookRoutes.js';
 import authRoutes from './routes/authRoutes.js'; 
+import { seedAdminUser } from './utils/seedAdmin.js';
 
 dotenv.config();
 
@@ -59,7 +59,10 @@ app.use((err: any, req: express.Request, res: express.Response, next: express.Ne
 // 404 handler
 
 
-connectDB().then(() => {
+connectDB().then(async() => {
+  
+  await seedAdminUser();
+
   app.listen(PORT, () => {
     console.log(`Server running on port ${PORT}`);
   });

@@ -5,6 +5,7 @@ export interface IUser extends Document {
   _id:Types.ObjectId;
   name: string;
   email: string;
+  role: 'admin' | 'user';
   password: string;
   createdAt: Date;
   updatedAt: Date;
@@ -31,6 +32,11 @@ const UserSchema: Schema = new Schema({
     required: [true, 'Password is required'],
     unique:true,
     minlength: [6, 'Password must be at least 6 characters']
+  },
+  role: {
+    type: String,
+    enum: ['admin', 'user'],
+    default: 'user'
   }
 }, {
   timestamps: true

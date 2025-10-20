@@ -25,16 +25,16 @@ export const register = async (req: Request<{}, {}, RegisterRequest>, res: Respo
     await user.save();
 
     // Generate token
-    const token = generateToken({ userId: user._id.toString(), email: user.email });
+    const token = generateToken({ userId: user._id.toString(), email: user.email, role:user.role });
     
 
     // Set httpOnly cookie
-    res.cookie('auth_token', token, {
+     res.cookie('auth_token', token, {
       httpOnly: true,
       secure: process.env.NODE_ENV === 'production',
       sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
       signed: true,
-      maxAge: 7 * 24 * 60 * 60 * 1000,
+      maxAge: 24 * 60 * 60 * 1000,
     });
 
     const response: AuthResponse = {
@@ -42,6 +42,7 @@ export const register = async (req: Request<{}, {}, RegisterRequest>, res: Respo
         _id: user._id.toString(),
         name: user.name,
         email: user.email,
+        role: user.role,
         createdAt: user.createdAt,
         updatedAt: user.updatedAt,
       },
@@ -77,7 +78,7 @@ export const login = async (req: Request<{}, {}, LoginRequest>, res: Response) =
     }
 
     // Generate token
-    const token = generateToken({ userId: user._id.toString(), email: user.email });
+    const token = generateToken({ userId: user._id.toString(), email: user.email, role: user.role });
 
     // Set httpOnly cookie
     res.cookie('auth_token', token, {
@@ -85,7 +86,7 @@ export const login = async (req: Request<{}, {}, LoginRequest>, res: Response) =
       secure: process.env.NODE_ENV === 'production',
       sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
       signed: true,
-      maxAge: 7 * 24 * 60 * 60 * 1000,
+      maxAge: 24 * 60 * 60 * 1000,
     });
 
     const response: AuthResponse = {
@@ -93,6 +94,7 @@ export const login = async (req: Request<{}, {}, LoginRequest>, res: Response) =
         _id: user._id.toString(),
         name: user.name,
         email: user.email,
+        role: user.role,
         createdAt: user.createdAt,
         updatedAt: user.updatedAt,
       },
@@ -119,6 +121,7 @@ export const getMe = async (req: Request, res: Response) => {
         _id: user._id.toString(),
         name: user.name,
         email: user.email,
+        role: user.role,
         createdAt: user.createdAt,
         updatedAt: user.updatedAt,
       },
