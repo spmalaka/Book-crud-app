@@ -49,6 +49,7 @@ export interface User {
   _id: string;
   name: string;
   email: string;
+  role: 'admin' | 'user';
   createdAt: Date;
   updatedAt: Date;
 }
@@ -74,5 +75,6 @@ export interface AuthRequest<P = {}, ResBody = any, ReqBody = any> extends Reque
   user?: {
     userId: string;
     email: string;
+    role: 'admin' | 'user';
   };
 }
