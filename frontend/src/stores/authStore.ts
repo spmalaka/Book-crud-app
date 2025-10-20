@@ -11,7 +11,6 @@ interface User {
 
 interface AuthState {
   user: User | null;
-  token: string | null;
   isAuthenticated: boolean;
   isLoading: boolean;
   login: (email: string, password: string) => Promise<void>;
@@ -24,7 +23,6 @@ export const useAuthStore = create<AuthState>()(
   persist(
     (set, get) => ({
       user: null,
-      token: null,
       isAuthenticated: false,
       isLoading: false,
 
@@ -36,6 +34,7 @@ export const useAuthStore = create<AuthState>()(
             headers: {
               'Content-Type': 'application/json',
             },
+            credentials: 'include',
             body: JSON.stringify({ email, password }),
           });
 
@@ -48,7 +47,6 @@ export const useAuthStore = create<AuthState>()(
           
           set({
             user: data.user,
-            token: data.token,
             isAuthenticated: true,
             isLoading: false,
           });
@@ -66,6 +64,7 @@ export const useAuthStore = create<AuthState>()(
             headers: {
               'Content-Type': 'application/json',
             },
+            credentials: 'include',
             body: JSON.stringify({ name, email, password }),
           });
 
@@ -78,7 +77,6 @@ export const useAuthStore = create<AuthState>()(
           
           set({
             user: data.user,
-            token: data.token,
             isAuthenticated: true,
             isLoading: false,
           });
@@ -88,23 +86,21 @@ export const useAuthStore = create<AuthState>()(
         }
       },
 
-      logout: () => {
-        set({
-          user: null,
-          token: null,
-          isAuthenticated: false,
-        });
+      logout: async () => {
+        try {
+          await fetch(`${import.meta.env.VITE_API_URL}/api/auth/logout`, {
+            method: 'POST',
+            credentials: 'include',
+          });
+        } catch {}
+        set({ user: null, isAuthenticated: false });
       },
 
       checkAuth: async () => {
-        const { token } = get();
-        if (!token) return;
 
         try {
           const response = await fetch(`${import.meta.env.VITE_API_URL}/api/auth/me`, {
-            headers: {
-              'Authorization': `Bearer ${token}`,
-            },
+            credentials: 'include',
           });
 
           if (response.ok) {
