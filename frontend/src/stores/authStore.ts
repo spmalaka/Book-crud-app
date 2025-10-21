@@ -5,15 +5,16 @@ interface User {
   _id: string;
   name: string;
   email: string;
+  role: 'admin' | 'user';
   createdAt: string;
   updatedAt: string;
 }
 
 interface AuthState {
   user: User | null;
-  token: string | null;
   isAuthenticated: boolean;
   isLoading: boolean;
+  isAdmin: boolean;
   login: (email: string, password: string) => Promise<void>;
   register: (name: string, email: string, password: string) => Promise<void>;
   logout: () => void;
@@ -24,9 +25,9 @@ export const useAuthStore = create<AuthState>()(
   persist(
     (set, get) => ({
       user: null,
-      token: null,
       isAuthenticated: false,
       isLoading: false,
+      isAdmin: false,
 
       login: async (email: string, password: string) => {
         set({ isLoading: true });
@@ -36,6 +37,7 @@ export const useAuthStore = create<AuthState>()(
             headers: {
               'Content-Type': 'application/json',
             },
+            credentials: 'include',
             body: JSON.stringify({ email, password }),
           });
 
@@ -48,8 +50,8 @@ export const useAuthStore = create<AuthState>()(
           
           set({
             user: data.user,
-            token: data.token,
             isAuthenticated: true,
+            isAdmin: data.user.role === 'admin',
             isLoading: false,
           });
         } catch (error) {
@@ -66,6 +68,7 @@ export const useAuthStore = create<AuthState>()(
             headers: {
               'Content-Type': 'application/json',
             },
+            credentials: 'include',
             body: JSON.stringify({ name, email, password }),
           });
 
@@ -78,8 +81,8 @@ export const useAuthStore = create<AuthState>()(
           
           set({
             user: data.user,
-            token: data.token,
             isAuthenticated: true,
+            isAdmin: data.user.role === 'admin',
             isLoading: false,
           });
         } catch (error) {
@@ -88,28 +91,26 @@ export const useAuthStore = create<AuthState>()(
         }
       },
 
-      logout: () => {
-        set({
-          user: null,
-          token: null,
-          isAuthenticated: false,
-        });
+      logout: async () => {
+        try {
+          await fetch(`${import.meta.env.VITE_API_URL}/api/auth/logout`, {
+            method: 'POST',
+            credentials: 'include',
+          });
+        } catch {}
+        set({ user: null, isAuthenticated: false });
       },
 
       checkAuth: async () => {
-        const { token } = get();
-        if (!token) return;
 
         try {
           const response = await fetch(`${import.meta.env.VITE_API_URL}/api/auth/me`, {
-            headers: {
-              'Authorization': `Bearer ${token}`,
-            },
+            credentials: 'include',
           });
 
           if (response.ok) {
             const data = await response.json();
-            set({ user: data.user, isAuthenticated: true });
+            set({ user: data.user, isAuthenticated: true, isAdmin: data.user.role === 'admin' });
           } else {
             get().logout();
           }
