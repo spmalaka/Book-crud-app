@@ -49,6 +49,17 @@ const Navbar: React.FC = () => {
           >
             Books
           </Link>
+          <Link
+            to="/dashboard"
+            onClick={isMobile ? closeMenu : undefined}
+            className={`block px-3 py-2 rounded-md text-sm font-medium transition-colors ${
+              location.pathname === '/dashboard'
+                ? 'bg-blue-100 text-blue-700'
+                : 'text-gray-700 hover:bg-gray-100'
+            } ${isMobile ? 'w-full text-left' : ''}`}
+          >
+            Dashboard
+          </Link>
           <button
             onClick={isMobile ? () => { handleLogout(); closeMenu(); } : handleLogout}
             className={`block px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:bg-gray-100 transition-colors ${
