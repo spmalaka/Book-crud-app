@@ -78,3 +78,23 @@ export const authAPI = {
     return response.data;
   },
 };
+
+export const loanAPI = {
+  // User borrow a book
+  borrow: async (bookId: string, days: number = 14) => {
+    const response = await api.post(`/loans/${bookId}/borrow`, { days });
+    return response.data;
+  },
+
+  // User list their loans
+  myLoans: async () => {
+    const response = await api.get('/loans/me');
+    return response.data;
+  },
+
+  // Admin mark a loan returned
+  returnLoan: async (loanId: string) => {
+    const response = await api.post(`/loans/${loanId}/return`);
+    return response.data;
+  },
+};
