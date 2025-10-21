@@ -25,7 +25,7 @@ const BookListPage: React.FC = () => {
   });
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedFilter, setSelectedFilter] = useState<FilterOption>('all');
-  const { isAuthenticated } = useAuthStore();
+  const { isAuthenticated, isAdmin } = useAuthStore();
 
   const fetchBooks = async (page: number = 1, search: string = '', filter: FilterOption = 'all') => {
     if (!isAuthenticated) return;
@@ -39,14 +39,11 @@ const BookListPage: React.FC = () => {
       
        // Apply client-side filtering
       let filteredBooks = response.data;
-      console.log('🔄 Before filtering:', filteredBooks.length, 'books');
 
       if (filter === 'available') {
         filteredBooks = response.data.filter(book => book.available);
-        console.log('✅ Available books:', filteredBooks.length);
       } else if (filter === 'unavailable') {
         filteredBooks = response.data.filter(book => !book.available);
-        console.log('✅ Unvailable books:', filteredBooks.length);
       }
 
       setBooks(filteredBooks);
@@ -91,19 +88,19 @@ const BookListPage: React.FC = () => {
   };
 
   const handleCreate = () => {
-    if (!isAuthenticated) return;
+    if (!isAuthenticated || !isAdmin) return;
     setSelectedBook(null);
     setIsFormOpen(true);
   };
 
   const handleEdit = (book: Book) => {
-    if (!isAuthenticated) return;
+    if (!isAuthenticated || !isAdmin) return;
     setSelectedBook(book);
     setIsFormOpen(true);
   };
 
   const handleDelete = async (id: string) => {
-    if (!isAuthenticated || !window.confirm('Are you sure you want to delete this book?')) return;
+    if (!isAuthenticated || !isAdmin || !window.confirm('Are you sure you want to delete this book?')) return;
 
     try {
       await bookAPI.deleteBook(id);
@@ -155,17 +152,18 @@ const BookListPage: React.FC = () => {
                 selectedFilter={selectedFilter}
                 onFilterChange={handleFilterChange}
               />
-              <div className="py-2">
-                <button
-                  onClick={handleCreate}
-                  //className="inline-flex items-center justify-center gap-2 p-2 whitespace-nowrap bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors shadow-md"
-                  className="px-6 py-2 flex items-center whitespace-nowrap bg-gradient-to-br from-[#11998e] to-[#38ef7d] text-white rounded-xl text-base font-semibold cursor-pointer shadow-lg shadow-[#11998e]/30 transition-transform duration-500 ease-in-out gap-1 hover:scale-105"
-                >
-                  <Plus className="h-4 w-4 mr-2" />
-                  Add Book
-                </button>
-              </div>
-
+              {isAuthenticated && isAdmin && (
+                <div className="py-2">
+                  <button
+                    onClick={handleCreate}
+                    //className="inline-flex items-center justify-center gap-2 p-2 whitespace-nowrap bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors shadow-md"
+                    className="px-6 py-2 flex items-center whitespace-nowrap bg-gradient-to-br from-[#11998e] to-[#38ef7d] text-white rounded-xl text-base font-semibold cursor-pointer shadow-lg shadow-[#11998e]/30 transition-transform duration-500 ease-in-out gap-1 hover:scale-105"
+                  >
+                    <Plus className="h-4 w-4 mr-2" />
+                    Add Book
+                  </button>
+                </div>
+              )}
           </div>
         </div>
 
@@ -199,7 +197,7 @@ const BookListPage: React.FC = () => {
         )}
 
         {/* Book Form Modal */}
-        {isFormOpen && isAuthenticated &&(
+        {isFormOpen && isAuthenticated && isAdmin &&(
           <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
             <div className="bg-white rounded-lg max-w-lg w-full max-h-[100vh] overflow-y-auto">
               <div className="p-2">
@@ -227,6 +225,7 @@ const BookListPage: React.FC = () => {
             onEdit={handleEdit}
             onDelete={handleDelete}
             isLoading={isLoading}
+            isAdmin={isAdmin}
           />
         </div>
 

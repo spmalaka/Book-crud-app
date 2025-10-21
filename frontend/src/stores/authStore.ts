@@ -5,6 +5,7 @@ interface User {
   _id: string;
   name: string;
   email: string;
+  role: 'admin' | 'user';
   createdAt: string;
   updatedAt: string;
 }
@@ -13,6 +14,7 @@ interface AuthState {
   user: User | null;
   isAuthenticated: boolean;
   isLoading: boolean;
+  isAdmin: boolean;
   login: (email: string, password: string) => Promise<void>;
   register: (name: string, email: string, password: string) => Promise<void>;
   logout: () => void;
@@ -25,6 +27,7 @@ export const useAuthStore = create<AuthState>()(
       user: null,
       isAuthenticated: false,
       isLoading: false,
+      isAdmin: false,
 
       login: async (email: string, password: string) => {
         set({ isLoading: true });
@@ -48,6 +51,7 @@ export const useAuthStore = create<AuthState>()(
           set({
             user: data.user,
             isAuthenticated: true,
+            isAdmin: data.user.role === 'admin',
             isLoading: false,
           });
         } catch (error) {
@@ -78,6 +82,7 @@ export const useAuthStore = create<AuthState>()(
           set({
             user: data.user,
             isAuthenticated: true,
+            isAdmin: data.user.role === 'admin',
             isLoading: false,
           });
         } catch (error) {
@@ -105,7 +110,7 @@ export const useAuthStore = create<AuthState>()(
 
           if (response.ok) {
             const data = await response.json();
-            set({ user: data.user, isAuthenticated: true });
+            set({ user: data.user, isAuthenticated: true, isAdmin: data.user.role === 'admin' });
           } else {
             get().logout();
           }

@@ -8,9 +8,10 @@ interface BookListProps {
   onEdit: (book: Book) => void;
   onDelete: (id: string) => void;
   isLoading: boolean;
+  isAdmin?:boolean;
 }
 
-const BookList: React.FC<BookListProps> = ({ books, onEdit, onDelete, isLoading }) => {
+const BookList: React.FC<BookListProps> = ({ books, onEdit, onDelete, isLoading, isAdmin = false  }) => {
   const [isExpanded, setIsExpanded] = useState(false);
 
   if (isLoading) {
@@ -86,25 +87,26 @@ const BookList: React.FC<BookListProps> = ({ books, onEdit, onDelete, isLoading 
 
                 {/* ISBN */}
                 <div className="mb-4 mt-4 flex justify-between">
-                    <div>
-                        <span className="text-sm font-medium text-gray-500 font-mono">ISBN:</span>
-                        <span className="text-sm text-gray-500 ml-2 font-mono">{book.isbn}</span>
-                    </div>
+                  <div>
+                    <span className="text-sm font-medium text-gray-500 font-mono">ISBN:</span>
+                    <span className="text-sm text-gray-500 ml-2 font-mono">{book.isbn}</span>
+                  </div>
+                  {isAdmin && (
                     <div className="flex justify-center gap-4">
-                  <button
-                    onClick={() => onEdit(book)}
-                    className="text-sm p-2 bg-blue-50 hover:bg-blue-100 rounded-lg"
-                  >
-                    ✏️
-                  </button>
-                  <button
-                    onClick={() => onDelete(book._id)}
-                    className="text-sm p-2 bg-red-50 hover:bg-red-100 rounded-lg"
-                  >
-                    🗑️
-                  </button>
-                  </div>  
- 
+                      <button
+                        onClick={() => onEdit(book)}
+                        className="text-sm p-2 bg-blue-50 hover:bg-blue-100 rounded-lg"
+                      >
+                        ✏️
+                      </button>
+                      <button
+                        onClick={() => onDelete(book._id)}
+                        className="text-sm p-2 bg-red-50 hover:bg-red-100 rounded-lg"
+                      >
+                        🗑️
+                      </button>
+                    </div>  
+                  )}
                 </div>
 
                 {/* ACTION BUTTONS */}
