@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { BookOpen, Users, Clock, AlertCircle, Plus, BarChart3, User, CheckCircle } from 'lucide-react';
+import { BookOpen, Users, Clock, AlertCircle, BarChart3, User, CheckCircle } from 'lucide-react';
 import { useAuthStore } from '../stores/authStore';
 import { bookAPI, loanAPI } from '../services/api';
 import { useNavigate } from 'react-router-dom';
@@ -95,13 +95,6 @@ const AdminDashboard: React.FC = () => {
                 </span>
               </div>
             </div>
-            <button
-              onClick={() => navigate('/')}
-              className="px-6 py-2 flex items-center whitespace-nowrap bg-gradient-to-br from-[#11998e] to-[#38ef7d] text-white rounded-xl text-base font-semibold cursor-pointer shadow-lg shadow-[#11998e]/30 transition-transform duration-500 ease-in-out gap-1 hover:scale-105"
-            >
-              <Plus className="h-4 w-4 mr-2" />
-              Manage Books
-            </button>
           </div>
         </div>
 
