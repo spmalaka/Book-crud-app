@@ -7,6 +7,8 @@ import connectDB from './config/database.js';
 import bookRoutes from './routes/bookRoutes.js';
 import authRoutes from './routes/authRoutes.js'; 
 import { seedAdminUser } from './utils/seedAdmin.js';
+import loanRoutes from './routes/loanRoutes.js'; 
+
 
 dotenv.config();
 
@@ -32,6 +34,7 @@ app.use(cookieParser(process.env.SESSION_SECRET || 'change-me'));
 // Routes
 app.use('/api/books', bookRoutes);
 app.use('/api/auth', authRoutes);
+app.use('/api/loans', loanRoutes);
 
 // Root route 
 app.get('/', (req, res) => {
