@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Plus } from 'lucide-react';
 import type { Book, PaginationParams, ApiError } from '../types/book';
-import { bookAPI } from '../services/api';
+import { bookAPI, loanAPI } from '../services/api';
 import BookList from '../components/BookList';
 import BookForm from '../components/BookForm';
 import Pagination from '../components/Pagination';
@@ -109,6 +109,16 @@ const BookListPage: React.FC = () => {
     } catch (err) {
       const error = err as ApiError;
       setError(error.message || 'Failed to delete book');
+    }
+  };
+
+  const handleBorrow = async (bookId: string) => {
+    if (!isAuthenticated) return;
+    try {
+      await loanAPI.borrow(bookId, 14);
+      await fetchBooks(pagination.currentPage, searchTerm, selectedFilter);
+    } catch (err) {
+      setError('Failed to borrow book');
     }
   };
 
@@ -226,6 +236,7 @@ const BookListPage: React.FC = () => {
             onDelete={handleDelete}
             isLoading={isLoading}
             isAdmin={isAdmin}
+            onBorrow={handleBorrow}
           />
         </div>
 
