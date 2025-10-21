@@ -7,11 +7,12 @@ interface BookListProps {
   books: Book[];
   onEdit: (book: Book) => void;
   onDelete: (id: string) => void;
+  onBorrow?: (bookId: string) => void;
   isLoading: boolean;
   isAdmin?:boolean;
 }
 
-const BookList: React.FC<BookListProps> = ({ books, onEdit, onDelete, isLoading, isAdmin = false  }) => {
+const BookList: React.FC<BookListProps> = ({ books, onEdit, onDelete, onBorrow, isLoading, isAdmin = false  }) => {
   const [isExpanded, setIsExpanded] = useState(false);
 
   if (isLoading) {
@@ -106,6 +107,14 @@ const BookList: React.FC<BookListProps> = ({ books, onEdit, onDelete, isLoading,
                         🗑️
                       </button>
                     </div>  
+                  )}
+                  {!isAdmin && book.available && (
+                    <button
+                      onClick={() => onBorrow && onBorrow(book._id)}
+                      className="text-sm px-3 py-2 text-white bg-gradient-to-br from-[#11998e] to-[#38ef7d] rounded-lg hover:bg-green-700"
+                    >
+                      Borrow
+                    </button>
                   )}
                 </div>
 
