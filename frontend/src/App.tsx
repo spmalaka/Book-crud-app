@@ -6,6 +6,9 @@ import LoginForm from './components/Auth/LoginForm';
 import RegisterForm from './components/Auth/RegisterForm';
 import ProtectedRoute from './components/ProtectedRoute';
 import Navbar from './components/header/Navbar';
+import Dashboard from './pages/Dashboard';
+import ActiveLoansPage from './pages/ActiveLoansPage';
+import OverdueLoansPage from './pages/OverdueLoansPage';
 import './App.css';
 
 function App() {
@@ -62,6 +65,31 @@ function App() {
               element={
                 <ProtectedRoute>
                   <BookListPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/dashboard"
+              element={
+                <ProtectedRoute>
+                  <Dashboard />
+                </ProtectedRoute>
+              }
+            />
+
+            <Route
+              path="/loans/active"
+              element={
+                <ProtectedRoute>
+                  <ActiveLoansPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/loans/overdue"
+              element={
+                <ProtectedRoute>
+                  <OverdueLoansPage />
                 </ProtectedRoute>
               }
             />

@@ -92,6 +92,12 @@ export const loanAPI = {
     return response.data;
   },
 
+  // Admin list all loans
+  allLoans: async () => {
+    const response = await api.get('/loans');
+    return response.data;
+  },
+
   // Admin mark a loan returned
   returnLoan: async (loanId: string) => {
     const response = await api.post(`/loans/${loanId}/return`);
