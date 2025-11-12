@@ -74,7 +74,7 @@ const Navbar: React.FC = () => {
           <Link
             to="/login"
             onClick={isMobile ? closeMenu : undefined}
-            className={`block px-3 py-2 rounded-md text-sm font-medium transition-colors ${
+            className={`block px-4 py-2 rounded-md text-md font-medium transition-colors ${
               location.pathname === '/login'
                 ? 'bg-blue-100 text-blue-700'
                 : 'text-gray-700 hover:bg-gray-100'
@@ -82,17 +82,7 @@ const Navbar: React.FC = () => {
           >
             Login
           </Link>
-          <Link
-            to="/register"
-            onClick={isMobile ? closeMenu : undefined}
-            className={`block px-3 py-2 rounded-md text-sm font-medium transition-colors ${
-              location.pathname === '/register'
-                ? 'bg-blue-100 text-blue-700'
-                : 'text-gray-700 hover:bg-gray-100'
-            } ${isMobile ? 'w-full text-left' : ''}`}
-          >
-            Register
-          </Link>
+
         </>
       )}
     </>
