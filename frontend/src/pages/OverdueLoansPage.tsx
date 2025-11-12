@@ -121,7 +121,7 @@ const OverdueLoansPage: React.FC = () => {
                           </div>
                           <div className="flex-1">
                             <h3 className="text-xl font-semibold text-gray-900 mb-1">{loan.book.title}</h3>
-                            <p className="text-gray-600 mb-2">by {loan.book.author}</p>
+                            <p className="text-blue-700 font-medium mb-2">by {loan.book.author}</p>
                             <p className="text-sm text-gray-500 mb-3">ISBN: {loan.book.isbn}</p>
                             
                             <div className="flex items-center space-x-6 text-sm">
