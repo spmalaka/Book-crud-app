@@ -26,8 +26,11 @@ export const borrowBook = async (req: AuthRequest<{ id: string }, {}, { days?: n
       status: 'borrowed',
     });
 
-    book.available = false;
-    await book.save();
+    await Book.findByIdAndUpdate(id, { 
+      available: false 
+    }, { 
+      runValidators: true 
+    });
 
     res.status(201).json({
       message: 'Book borrowed successfully',
