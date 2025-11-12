@@ -116,9 +116,11 @@ const BookListPage: React.FC = () => {
     if (!isAuthenticated) return;
     try {
       await loanAPI.borrow(bookId, 14);
+      alert('Book borrowed successfully!'); 
       await fetchBooks(pagination.currentPage, searchTerm, selectedFilter);
     } catch (err) {
       setError('Failed to borrow book');
+      alert('Failed to borrow book. Please try again.');
     }
   };
 
