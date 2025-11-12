@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useAuthStore } from '../../stores/authStore';
+import { useNavigate } from 'react-router-dom';
 
 const RegisterForm: React.FC = () => {
   const [name, setName] = useState('');
@@ -7,6 +8,7 @@ const RegisterForm: React.FC = () => {
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const { register, isLoading } = useAuthStore();
+  const navigate = useNavigate();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -14,6 +16,7 @@ const RegisterForm: React.FC = () => {
 
     try {
       await register(name, email, password);
+      navigate('/login');
     } catch (err: any) {
       setError(err.message);
     }

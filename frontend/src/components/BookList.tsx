@@ -13,7 +13,7 @@ interface BookListProps {
 }
 
 const BookList: React.FC<BookListProps> = ({ books, onEdit, onDelete, onBorrow, isLoading, isAdmin = false  }) => {
-  const [isExpanded, setIsExpanded] = useState(false);
+  const [expandedBookId, setExpandedBookId] = useState<string | null>(null);
 
   if (isLoading) {
     return (
@@ -35,7 +35,11 @@ const BookList: React.FC<BookListProps> = ({ books, onEdit, onDelete, onBorrow, 
 
   return (
     <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3">
-      {books.map((book) => (
+      {books.map((book) => {
+
+        const isExpanded = expandedBookId === book._id;
+
+        return (
         <div key={book._id} className="bg-white rounded-lg shadow-lg shadow-blue-300 border border-gray-200 hover:shadow-md transition-shadow">
             <div className="p-4">
                 {/* Book Header */}
@@ -78,7 +82,7 @@ const BookList: React.FC<BookListProps> = ({ books, onEdit, onDelete, onBorrow, 
                   {/* Only show button if text is long enough */}
                   {book.description && book.description?.length > 120 && (
                     <button
-                      onClick={() => setIsExpanded(!isExpanded)}
+                      onClick={() => setExpandedBookId(isExpanded ? null : book._id)}
                       className="text-blue-600 text-xs font-bold flex items-center"
                     >
                       {isExpanded ? "Show less" : "Show more"}
@@ -127,7 +131,7 @@ const BookList: React.FC<BookListProps> = ({ books, onEdit, onDelete, onBorrow, 
                 </div>
             </div>
         </div>
-      ))}
+      )})}
     </div>
   );
 };
