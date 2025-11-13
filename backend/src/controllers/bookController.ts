@@ -35,7 +35,10 @@ export const getAllBooks = async (req: Request<{}, {}, {}, PaginationParams>, re
     const page = parseInt(req.query.page as any) || 1;
     const limit = parseInt(req.query.limit as any) || 10;
     const search = req.query.search || '';
+    const filter = req.query.filter || '';
     const skip = (page - 1) * limit;
+
+    console.log('Filter parameter:', filter);
 
     const searchFilter = search ? {
       $or: [
@@ -45,13 +48,28 @@ export const getAllBooks = async (req: Request<{}, {}, {}, PaginationParams>, re
       ]
     } : {};
 
+    // availability filter
+    let availabilityFilter = {};
+    if (filter === 'available') {
+      availabilityFilter = { available: true };
+    } else if (filter === 'unavailable') {
+      availabilityFilter = { available: false };
+    }
+
+    // Combine both filters
+    const finalFilter = {
+      ...searchFilter,
+      ...availabilityFilter
+    };
+    console.log('Final filter:', JSON.stringify(finalFilter)); 
+
     const [books, totalItems] = await Promise.all([
-      Book.find(searchFilter)
+      Book.find(finalFilter)
         .sort({ createdAt: -1 })
         .skip(skip)
         .limit(limit)
         .exec(),
-      Book.countDocuments(searchFilter)
+      Book.countDocuments(finalFilter)
     ]);
 
     const totalPages = Math.ceil(totalItems / limit);

@@ -34,9 +34,10 @@ const BookListPage: React.FC = () => {
     try {
       const params: PaginationParams = { page, limit: 6 }; 
       if (search) params.search = search;
+      if (filter && filter !== 'all') params.filter = filter;
       
       const response = await bookAPI.getBooks(params);
-      
+      console.log('Frontend params:', params);
        // Apply client-side filtering
       let filteredBooks = response.data;
 
