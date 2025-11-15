@@ -58,11 +58,15 @@ export const returnBook = async (req: AuthRequest<{ loanId: string }>, res: Resp
     loan.status = 'returned';
     await loan.save();
 
-    book.available = true;
-    await book.save();
+     await Book.findByIdAndUpdate(
+      loan.book,
+      { available: true },
+      { runValidators: true }
+    );
 
     res.json({ message: 'Book returned successfully', loan });
   } catch (error: any) {
+    console.error('Return book error:', error);
     res.status(500).json({ message: 'Server error', error: error.message });
   }
 };
