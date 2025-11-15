@@ -37,7 +37,6 @@ const BookListPage: React.FC = () => {
       if (filter && filter !== 'all') params.filter = filter;
       
       const response = await bookAPI.getBooks(params);
-      console.log('Frontend params:', params);
        // Apply client-side filtering
       let filteredBooks = response.data;
 
@@ -159,18 +158,18 @@ const BookListPage: React.FC = () => {
 
         {/* Search and Add Button */}
         <div className="mb-4 rounded-lg shadow-sm p-4">
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 space-y-4 sm:space-y-0">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 sm:gap-3">
             <SearchBar onSearch={handleSearch} />
             <Filter
                 selectedFilter={selectedFilter}
                 onFilterChange={handleFilterChange}
               />
               {isAuthenticated && isAdmin && (
-                <div className="py-2">
+                <div className="w-full sm:w-auto">
                   <button
                     onClick={handleCreate}
                     //className="inline-flex items-center justify-center gap-2 p-2 whitespace-nowrap bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors shadow-md"
-                    className="px-6 py-2 flex items-center whitespace-nowrap bg-gradient-to-br from-[#11998e] to-[#38ef7d] text-white rounded-xl text-base font-semibold cursor-pointer shadow-lg shadow-[#11998e]/30 transition-transform duration-500 ease-in-out gap-1 hover:scale-105"
+                    className="w-full sm:w-auto px-4 sm:px-6 py-3 sm:py-2 flex items-center justify-center whitespace-nowrap bg-gradient-to-br from-[#11998e] to-[#38ef7d] text-white rounded-xl text-base font-semibold cursor-pointer shadow-lg shadow-[#11998e]/30 transition-transform duration-500 ease-in-out gap-1 hover:scale-105"
                   >
                     <Plus className="h-4 w-4 mr-2" />
                     Add Book
