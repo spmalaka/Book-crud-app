@@ -34,9 +34,10 @@ const BookListPage: React.FC = () => {
     try {
       const params: PaginationParams = { page, limit: 6 }; 
       if (search) params.search = search;
+      if (filter && filter !== 'all') params.filter = filter;
       
       const response = await bookAPI.getBooks(params);
-      
+      console.log('Frontend params:', params);
        // Apply client-side filtering
       let filteredBooks = response.data;
 
@@ -116,9 +117,11 @@ const BookListPage: React.FC = () => {
     if (!isAuthenticated) return;
     try {
       await loanAPI.borrow(bookId, 14);
+      alert('Book borrowed successfully!'); 
       await fetchBooks(pagination.currentPage, searchTerm, selectedFilter);
     } catch (err) {
       setError('Failed to borrow book');
+      alert('Failed to borrow book. Please try again.');
     }
   };
 
